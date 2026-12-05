@@ -1,0 +1,6 @@
+# Payout routes from our operating bank. Same format as data/synthetic/routes.yaml.
+# A counterparty's route_id is the edge's `to` value. Times are quoted ("09:00" unquoted is base-60 in YAML).
+nodes: [operating_bank, domestic_wire, same_bank_transfer]
+edges:
+  - {from: operating_bank, to: domestic_wire, mode: business, window_open: "09:00", window_close: "17:00", latency_minutes: 60, fee_usd: "25"}
+  - {from: operating_bank, to: same_bank_transfer, mode: business, window_open: "09:00", window_close: "18:00", latency_minutes: 15, fee_usd: "0"}
