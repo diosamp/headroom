@@ -91,7 +91,7 @@ def agent_report(run: SettlementRun) -> str:
         items = " | ".join(
             f"{r.counterparty_name}: {r.notes[-1] if r.notes else state_label(r.final_state)}" for r in need
         )
-        lines.append(f"{t.needs_attention_count} need you: {items}")
+        lines.append(f"{t.needs_attention_count} need you: {items}.")
         lines.append(
             f"Total sent {fmt_amount(t.total_sent)} USD, of which {fmt_amount(t.sent_on_open_payouts)} USD "
             f"is test amounts on payouts that are still open; {fmt_amount(t.unpaid_amount)} USD is unpaid."

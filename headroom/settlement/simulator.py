@@ -150,7 +150,7 @@ class _Sim:
                       f"Details {returned} do not match {on_file} on file. Nothing will be sent, not even the test.",
                       prof.channel, masked_ref=returned)
             m.fire("escalation_logged")
-            self.emit(pid, ts, "agent", f"Escalated {prof.name} to a human: account details changed", None)
+            self.emit(pid, ts, "agent", f"{prof.name} needs a human: account details changed", None)
             self.note(pid, f"Details changed ({on_file} on file, {returned} returned); 0.00 sent")
             return
         m.fire("details_match", ref=returned)
@@ -292,7 +292,7 @@ class _Sim:
         self.emit(pid, ts, "counterparty", f"{prof.name} announced a different account {new_ref} after the test", prof.channel, masked_ref=new_ref)
         self.emit(pid, ts, "agent", "Account no longer matches the verified one. The remainder will not be sent.", None)
         m.fire("escalation_logged")
-        self.emit(pid, ts, "agent", f"Escalated {prof.name} to a human: account details changed", None)
+        self.emit(pid, ts, "agent", f"{prof.name} needs a human: account details changed", None)
         self.note(pid, f"Account changed after the test ({new_ref}); {self.sent(pid)} sent")
 
     def _h_final_confirm(self, ts, pid, m, prof, _):
