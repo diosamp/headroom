@@ -275,9 +275,16 @@ with tab_scn:
             st.warning(f"Explanation unavailable: {res}")
         else:
             text = getattr(res, "text", None) or str(res)
-            st.markdown(f'<div class="hr-card">{text}</div>', unsafe_allow_html=True)
-            if getattr(res, "used_fallback", False) or getattr(res, "fallback", False):
-                st.caption("Number guard: LLM text did not match the report, so a plain template is shown.")
+            with st.container(border=True):
+                st.markdown(text.replace("\n", "  \n"))
+            unmatched = getattr(res, "unmatched", None) or []
+            if unmatched:
+                st.caption("🛡️ Number guard fired: the LLM text quoted numbers not in the engine report "
+                           f"({', '.join(map(str, unmatched))}), so a plain template from the report is shown.")
+            elif getattr(res, "used_fallback", False):
+                st.caption("Plain template built from the engine report (LLM not configured).")
+            else:
+                st.caption("🛡️ LLM text checked by the number guard: every amount and time matches the report.")
     elif report.plan:
         coming_soon("Plan explanation (explain.py)")
 
