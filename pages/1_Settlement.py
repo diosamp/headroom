@@ -25,7 +25,8 @@ from headroom.settlement.simulator import load_edges, load_payouts, run
 FOOTER = "Synthetic data. No real money moves."
 GREEN, AMBER, RED, BLUE, GRAY = "#16a34a", "#d97706", "#dc2626", "#2563eb", "#94a3b8"
 
-st.set_page_config(page_title="Headroom - Settlement", page_icon="💧", layout="wide")
+from headroom.ui import page_config  # noqa: E402
+page_config("Settlement")
 
 CSS = f"""
 <style>
