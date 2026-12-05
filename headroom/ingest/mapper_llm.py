@@ -102,18 +102,23 @@ def _truncate_lists(x, n: int = 5):
 
 def propose_mapping_llm(
     counterparty_id: str, fingerprint: str, file_kind: str, source: str, content: bytes,
+    fields: list[str] | None = None,
 ) -> MappingProposal:
-    """Ask Gemini for a mapping. Validates as MappingProposal; retries once; raises on failure."""
+    """Ask Gemini for a mapping. Validates as MappingProposal (and against the file's actual
+    fields); retries once; raises on failure."""
+    from headroom.ingest.parsers import validate_mapping
+
     prompt = (
         f"Counterparty: {counterparty_id}\nFile kind: {file_kind}\n"
-        f"Header and first five rows (or JSON sample):\n{_sample_text(file_kind, content)}"
+        + (f"Available source fields: {fields}\n" if fields else "")
+        + f"Header and first five rows (or JSON sample):\n{_sample_text(file_kind, content)}"
     )
     last_err: Exception | None = None
     for _ in range(2):
         try:
             raw = gemini_generate(prompt, MAPPING_SYSTEM, json_mode=True)
             data = json.loads(raw)
-            return MappingProposal.model_validate({
+            proposal = MappingProposal.model_validate({
                 **data,
                 "counterparty_id": counterparty_id,
                 "fingerprint": fingerprint,
@@ -122,6 +127,10 @@ def propose_mapping_llm(
                 "proposed_by": "llm",
                 "confirmed": False,
             })
+            problems = validate_mapping(proposal, fields) if fields is not None else []
+            if problems:
+                raise ValueError("; ".join(problems))
+            return proposal
         except LLMUnavailable:
             raise
         except Exception as e:  # bad JSON or failed validation: retry once
