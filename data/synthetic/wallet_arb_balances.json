@@ -1,0 +1,7 @@
+{
+  "chain": "arbitrum",
+  "address": "0xSYNTHETIC000000000000000000000000000000A1",
+  "tokens": [
+    {"symbol": "USDC", "balance": "2500000.00"}
+  ]
+}
