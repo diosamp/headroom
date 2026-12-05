@@ -67,8 +67,9 @@ flowchart LR
 Python 3.11 from the repo root:
 
 ```bash
+python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env        # fill in MONGODB_URI, GEMINI_API_KEY, GEMINI_MODEL, Cognee vars
+cp .env.example .env        # fill in MONGODB_URI, GEMINI_API_KEY, GEMINI_MODEL, Cognee vars; never commit .env
 python -m scripts.seed_mongo
 streamlit run app.py
 ```
@@ -78,9 +79,27 @@ Without `MONGODB_URI` the store falls back to JSONL files in `.local_store/`. Wi
 Other entry points:
 
 ```bash
-python -m pytest                 # engine acceptance tests
-python -m scripts.run_scenario   # print the scenario report in the terminal
+python -m pytest                       # engine acceptance tests
+python -m scripts.run_scenario         # readable summary of the demo scenario
+python -m scripts.run_scenario --json  # full HeadroomReport as JSON
 ```
+
+## Repo layout
+
+| Path | What it is |
+|---|---|
+| `headroom/schema.py` | pydantic v2 data contracts |
+| `headroom/engine/` | calendar, routes, headroom, stress, earliest-arrival paths, planner |
+| `headroom/policy.py` | policy loading and checks |
+| `headroom/report.py` | `run_scenario()` entry point and `fmt_*` display helpers |
+| `headroom/ingest/`, `store.py` | ingestion, reconciliation, MongoDB / JSONL store |
+| `headroom/explain.py`, `chat.py`, `memory.py` | Gemini explanation with number guard, chat, Cognee memory |
+| `headroom/approvals.py` | approval backends (Streamlit; Oasis stub) |
+| `app.py` | Streamlit dashboard |
+| `data/synthetic/` | routes, policy and synthetic counterparty data |
+| `fixtures/report_example.json` | hand-written example `HeadroomReport` |
+| `tests/` | acceptance tests |
+| `CLAUDE.md` | build spec and team contract |
 
 ## Sponsor tools and exactly how we use them
 
@@ -96,7 +115,8 @@ python -m scripts.run_scenario   # print the scenario report in the terminal
 3. **Human approval.** Moves above the auto-approve limit (the 2.0M FCM withdrawal) wait for a human. If no one approves by the cutoff minus 60 minutes, the plan escalates to the risk desk. Only moves within limits (the 2.5M wallet standby) auto-send.
 4. **Number guard on LLM text.** After Gemini writes the plan explanation, every dollar amount and clock time in it is checked against the report. If any does not match, the dashboard shows a plain template built from the report instead.
 5. **Audit log.** Every proposal, policy check, approval, rejection, escalation and auto-send is written to MongoDB with a timestamp, the actor and the reasoning, and is shown newest first in the Audit log tab.
-6. **The UI never computes.** Every number on screen is a report field passed through a formatting helper.
+6. **Reconciliation.** Parsed statement rows must sum to the statement's own TOTAL row; mismatches are recorded as breaks and shown in red.
+7. **The UI never computes.** Every number on screen is a report field passed through a formatting helper.
 
 ## Demo run sheet
 
@@ -113,7 +133,7 @@ Optional extra if time allows: switch the stress to **ETH −20%** and show the 
 
 ## Team
 
-Built at the Agentic Finance Hack, New York, 2026-12-05.
+Built at the Agentic Finance Hack, New York, 2026-12-05. All application code was written during the event.
 
 - Nihar: engine (`engine` branch)
 - Diogo: data, ingestion, memory, LLM (`data` branch)
