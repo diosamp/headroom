@@ -1,0 +1,5 @@
+min_buffer: {venue_a: 250000, fcm: 500000, wallet_arb: 0}
+auto_approve_limit: {fcm_withdrawal: 1000000, wallet_to_venue: 3000000}
+daily_cap: 5000000
+whitelist: [venue_a_deposit, wallet_arb, wallet_eth, onramp_account, bank_operating]
+escalation_lead_time_minutes: 60
