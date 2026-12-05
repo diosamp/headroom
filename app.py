@@ -15,6 +15,8 @@ import plotly.express as px
 import streamlit as st
 
 from headroom import approvals as approvals_mod
+from headroom.audit import liquidity_records
+from headroom.audit_ui import audit_panel
 from headroom.report import (
     default_clock, default_stress, fmt_age, fmt_countdown, fmt_gap, fmt_money_m, run_scenario,
 )
@@ -437,24 +439,10 @@ with tab_chat:
 
 # ===================================================================== Audit log
 with tab_audit:
-    st.subheader("Audit log (newest first)")
-    try:
-        events = approvals_mod.list_events(limit=200)
-    except Exception as e:
-        events = []
-        st.warning(f"Audit log unavailable: {e}")
-
-    def _get(e, k):
-        return e.get(k) if isinstance(e, dict) else getattr(e, k, None)
-
-    if events:
-        st.dataframe(pd.DataFrame([{
-            "Time": _get(e, "ts").strftime("%Y-%m-%d %H:%M:%S") if _get(e, "ts") else "",
-            "Actor": _get(e, "actor"),
-            "Kind": _get(e, "kind"),
-            "Step": str(_get(e, "step_order")) if _get(e, "step_order") is not None else "",
-            "Reasoning": _get(e, "reasoning"),
-        } for e in events]), hide_index=True, width="stretch")
-    else:
-        st.write("No events yet.")
+    st.subheader("Audit log: liquidity plan")
+    st.caption("Newest first. The Audit log page in the sidebar shows every workflow in one place.")
+    audit_panel(
+        liquidity_records(), key="audit_liquidity", show_workflow=False,
+        empty="No events yet. Approve a plan step in the Scenario tab to create one.",
+    )
     footer()

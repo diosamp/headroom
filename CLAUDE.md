@@ -101,7 +101,13 @@ headroom/
     explain.py               owner B
     chat.py                  owner B
     approvals.py             owner C
+    audit.py                 workflow-agnostic audit records (adapters per workflow)
+    audit_ui.py              reusable audit panel used by every workflow page
+    settlement/              counterparty settlement workflow (models, workflow, simulator, report)
   app.py                     owner C (Streamlit)
+  pages/
+    1_Settlement.py          settlement workflow page (guided replay)
+    2_Audit_log.py           audit log across all workflows
   tests/
     test_engine_scenario.py  owner A
     test_ingest.py           owner B
@@ -109,6 +115,9 @@ headroom/
   scripts/
     seed_mongo.py            owner B
     run_scenario.py          owner A
+    demo_settlement.py       settlement demo CLI
+  data/synthetic/settlement/ counterparties, payouts, policy, routes for the settlement workflow
+  docs/SETTLEMENT.md         settlement workflow doc
 ```
 
 Ownership rule: edit only files you own. If you need a change in someone else's file, ask in team chat or list it under "Requests" in your PR description. Git workflow is in section 14.
