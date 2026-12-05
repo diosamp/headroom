@@ -1,1 +1,5 @@
-# owner: B (Diogo)
+pymongo>=4.6
+google-genai>=1.0
+cognee>=0.3
+python-dotenv>=1.0
+mongomock>=4.1
