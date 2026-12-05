@@ -1,0 +1,10 @@
+{
+  "account": {
+    "id": "SYN-VENUE-A-0001",
+    "equity": "3516666.67",
+    "maintMargin": "1666666.67"
+  },
+  "positions": [
+    {"symbol": "ETH-PERP", "size": "20000", "markPx": "2500"}
+  ]
+}
