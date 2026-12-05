@@ -1,0 +1,24 @@
+[
+  {
+    "id": "wire_400k",
+    "from_node": "bank",
+    "to_node": "onramp",
+    "amount": "400000",
+    "started_at": "2026-12-03T10:01:00-05:00",
+    "eta": "2026-12-03T13:01:00-05:00",
+    "status": "in_flight",
+    "batchable": false,
+    "reason": "Bank to on-ramp wire for USDC mint"
+  },
+  {
+    "id": "rebal_weekly",
+    "from_node": "fcm",
+    "to_node": "venue_a",
+    "amount": "300000",
+    "started_at": "2026-12-04T09:00:00-05:00",
+    "eta": null,
+    "status": "planned",
+    "batchable": true,
+    "reason": "Weekly rebalance FCM to Venue A, earliest Friday"
+  }
+]
