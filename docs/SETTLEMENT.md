@@ -36,6 +36,18 @@ stateDiagram-v2
     held --> [*]
 ```
 
+## The page
+`streamlit run app.py`, then **Settlement** in the sidebar. It is a guided replay of the day:
+1. **How the agent pays one counterparty**: the six steps and the safety rule.
+2. **Replay the day**: drag the slider to any moment; every section below shows what the agent knew and had done then. "What if a human decides differently?" re-runs the day with a changed approval.
+3. **Needs you**: each stopped payout with the reason and what to do next.
+4. **Every counterparty**: one card each, with a six-step progress bar.
+5. **The day at a glance**: a swimlane chart of every send, confirmation, approval and stop.
+6. **Follow one counterparty**: the full conversation in order.
+7. **Audit log for this workflow**: filter, search and download this workflow's events.
+
+The **Audit log** page in the sidebar is workflow-agnostic: it shows records from every workflow (liquidity plan events from the shared store, settlement events from the run) in one shape, filterable by workflow. Each workflow page embeds the same panel scoped to its own records (`headroom/audit.py`, `headroom/audit_ui.py`).
+
 ## Safety rules
 Each is enforced in `headroom/settlement/workflow.py` and covered by `tests/test_settlement.py`.
 
