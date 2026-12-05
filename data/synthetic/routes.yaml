@@ -1,0 +1,9 @@
+# Route graph (CLAUDE.md section 6). Times are America/New_York, Mon-Fri business days.
+# Times are quoted: unquoted 09:00 would be parsed by YAML as a base-60 integer.
+nodes: [fcm, bank, onramp, wallet_eth, wallet_arb, venue_a]
+edges:
+  - {from: fcm, to: bank, mode: business, window_open: "09:00", window_close: "18:00", latency_minutes: 180, fee_usd: "0"}   # 18:00 is the withdrawal cutoff
+  - {from: bank, to: onramp, mode: business, window_open: "09:00", window_close: "17:00", latency_minutes: 180, fee_usd: "25"}  # wire
+  - {from: onramp, to: wallet_eth, mode: business, window_open: "09:00", window_close: "17:00", latency_minutes: 240, fee_usd: "0"}  # USD to USDC
+  - {from: wallet_eth, to: wallet_arb, mode: 24x7, latency_minutes: 35, fee_usd: "15"}  # bridge
+  - {from: wallet_arb, to: venue_a, mode: 24x7, latency_minutes: 25, fee_usd: "2"}  # deposit
