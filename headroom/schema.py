@@ -23,7 +23,7 @@ def _to_ny(v: datetime) -> datetime:
 
 def _no_float(v: Any) -> Any:
     if isinstance(v, float):
-        raise TypeError("float money rejected: build Decimal from a string")
+        raise ValueError("float money rejected: build Decimal from a string")
     return v
 
 
