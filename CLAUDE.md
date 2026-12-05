@@ -104,7 +104,9 @@ headroom/
     audit.py                 workflow-agnostic audit records (adapters per workflow)
     audit_ui.py              reusable audit panel used by every workflow page
     settlement/              counterparty settlement workflow (models, workflow, simulator, report)
-  app.py                     owner C (Streamlit)
+  app.py                     owner C (Streamlit router: st.navigation, one page per workflow)
+  views/                     overview, liquidity, ingest, chat pages
+  headroom/ui.py, coverage.py  shared UI plumbing and shortfall coverage
   pages/
     1_Settlement.py          settlement workflow page (guided replay)
     2_Audit_log.py           audit log across all workflows

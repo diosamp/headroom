@@ -98,7 +98,7 @@ The sidebar has three pages: the dashboard (liquidity workflow), **Settlement** 
 | `headroom/ingest/`, `store.py` | ingestion, reconciliation, MongoDB / JSONL store |
 | `headroom/explain.py`, `chat.py`, `memory.py` | Gemini explanation with number guard, chat, Cognee memory |
 | `headroom/approvals.py` | approval backends (Streamlit; Oasis stub) |
-| `app.py` | Streamlit dashboard (liquidity workflow) |
+| `app.py`, `views/`, `headroom/ui.py`, `headroom/coverage.py` | Streamlit router with one page per workflow (Overview with a combined "Needs you" inbox, Liquidity plan, Ingest, Chat), shared theme and system-status panel; state is rebuilt from the audit log so a refresh keeps approvals |
 | `pages/1_Settlement.py`, `headroom/settlement/` | counterparty settlement workflow: guided replay page, state machine, simulator (see `docs/SETTLEMENT.md`) |
 | `pages/2_Audit_log.py`, `headroom/audit.py`, `headroom/audit_ui.py` | workflow-agnostic audit log and the per-workflow panel |
 | `data/synthetic/` | routes, policy and synthetic counterparty data |

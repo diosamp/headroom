@@ -7,7 +7,8 @@ import streamlit as st
 from headroom.audit import WORKFLOW_LABEL, all_records
 from headroom.audit_ui import audit_panel
 
-st.set_page_config(page_title="Headroom - Audit log", page_icon="💧", layout="wide")
+from headroom.ui import page_config  # noqa: E402
+page_config("Audit log")
 st.title("Audit log")
 st.markdown(
     "Every workflow records what it did, who or what did it, and why. This page shows all of them in one place; "
