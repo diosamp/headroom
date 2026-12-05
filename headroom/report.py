@@ -8,7 +8,14 @@ from datetime import datetime, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
-from headroom.schema import NY, HeadroomReport, StressSpec
+from headroom.engine.headroom import data_age, headroom_now, status_for
+from headroom.engine.planner import build_plan
+from headroom.engine.routes import load_routes
+from headroom.engine.stress import FCM_STRESS_NOTE, headroom_stressed, mark_stuck
+from headroom.policy import load_policy
+from headroom.schema import (
+    NY, AccountSnapshot, HeadroomReport, Position, StressSpec, Transfer, VenueHeadroom,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURE_PATH = ROOT / "fixtures" / "report_example.json"
@@ -32,8 +39,87 @@ def load_fixture() -> HeadroomReport:
     return HeadroomReport.model_validate_json(FIXTURE_PATH.read_text())
 
 
-def run_scenario(clock, stress, snapshots=None, transfers=None) -> HeadroomReport:
-    return load_fixture()
+def default_deadline() -> datetime:
+    return datetime(2026, 12, 5, 0, 0, tzinfo=NY)
+
+
+def scenario_inputs(clock: datetime | None = None) -> tuple[list[AccountSnapshot], list[Transfer]]:
+    """The fixed section 14 scenario values, built in code (no files, no network)."""
+    clock = clock or default_clock()
+    D = Decimal
+    snapshots = [
+        AccountSnapshot(
+            counterparty_id="fcm", as_of=datetime(2026, 12, 2, 21, 0, tzinfo=NY), source="csv",
+            equity=D("9245000"), maintenance_margin=D("3660000"),
+            positions=[Position(counterparty_id="fcm", instrument="ETH-FUT", quantity=D("-18300"),
+                                contract_size=D("50"), mark_price=D("2550"))],
+        ),
+        AccountSnapshot(
+            counterparty_id="venue_a", as_of=clock, source="json_api",
+            equity=D("3516666.67"), maintenance_margin=D("1666666.67"),
+            positions=[Position(counterparty_id="venue_a", instrument="ETH-PERP", quantity=D("20000"),
+                                contract_size=D("1"), mark_price=D("2500"))],
+        ),
+        AccountSnapshot(
+            counterparty_id="wallet_arb", as_of=clock, source="rpc",
+            equity=D("2500000.00"), maintenance_margin=D("0"),
+        ),
+    ]
+    transfers = [
+        Transfer(id="wire_400k", from_node="bank", to_node="onramp", amount=D("400000"),
+                 started_at=datetime(2026, 12, 3, 10, 1, tzinfo=NY), eta=datetime(2026, 12, 3, 13, 1, tzinfo=NY),
+                 status="in_flight", batchable=False),
+        Transfer(id="rebal_weekly", from_node="fcm", to_node="venue_a", amount=D("300000"),
+                 started_at=datetime(2026, 12, 4, 9, 0, tzinfo=NY), eta=None, status="planned", batchable=True),
+    ]
+    return snapshots, transfers
+
+
+def _note(snap: AccountSnapshot, stressed: Decimal, stress: StressSpec) -> str:
+    if snap.source == "csv":
+        return FCM_STRESS_NOTE
+    if stressed < 0:
+        return f"Stressed headroom is below zero at {stress.asset} {stress.price_to:,.0f}."
+    if snap.source == "rpc":
+        return "Free USDC on Arbitrum, no buffer."
+    return ""
+
+
+def run_scenario(
+    clock: datetime,
+    stress: StressSpec,
+    snapshots: list[AccountSnapshot] | None = None,
+    transfers: list[Transfer] | None = None,
+    deadline: datetime | None = None,
+) -> HeadroomReport:
+    """Deterministic engine entry point: same inputs, same report. No LLM, network or randomness."""
+    default_snaps, default_transfers = scenario_inputs(clock)
+    snapshots = default_snaps if snapshots is None else snapshots
+    transfers = default_transfers if transfers is None else transfers
+    deadline = deadline or default_deadline()
+    policy, edges = load_policy(), load_routes()
+
+    venues = []
+    for s in snapshots:
+        buf = policy.min_buffer.get(s.counterparty_id, Decimal(0))
+        now, nowcast = headroom_now(s, buf, stress.price_from, stress.asset)
+        stressed = headroom_stressed(s, buf, stress)
+        venues.append(VenueHeadroom(
+            counterparty_id=s.counterparty_id, headroom_now=now, headroom_stressed=stressed,
+            data_age=data_age(clock, s), nowcast=nowcast, status=status_for(stressed),
+            note=_note(s, stressed, stress),
+        ))
+    # Stuck transfers never reach the venues' headroom, so they are excluded from firm totals by construction.
+    marked = mark_stuck(transfers, clock)
+    plan = build_plan(clock, deadline, venues, marked, edges, policy)
+    return HeadroomReport(
+        clock=clock, stress_spec=stress, deadline=deadline, venues=venues,
+        in_flight=[t for t in marked if t.status in ("in_flight", "stuck")],
+        firm_now=sum((v.headroom_now for v in venues), Decimal(0)),
+        firm_stressed=sum((v.headroom_stressed for v in venues), Decimal(0)),
+        shortfalls=plan.shortfalls, source_options=plan.source_options, cutoffs=plan.cutoffs,
+        plan=plan.steps, policy_checks=plan.checks,
+    )
 
 
 # ------------------------------------------------------------ display helpers

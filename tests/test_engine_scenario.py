@@ -191,3 +191,10 @@ def test_roundtrip(report):
 
 def test_fmt_helpers():
     assert fmt_money_m(D("-4200000")) == "-4.2M" and fmt_age(timedelta(hours=18, minutes=1)) == "18h"
+
+
+def test_escalate_only_when_gap_cannot_close():
+    # Fri 20:00: FCM can no longer start before the weekend, so only escalation remains.
+    r = run_scenario(datetime(2026, 12, 4, 20, 0, tzinfo=NY), default_stress())
+    assert [s.action for s in r.plan] == ["escalate"]
+    assert r.plan[0].amount == D("4200000.00")  # the whole shortfall is escalated

@@ -213,7 +213,7 @@
       "policy_reason": "2,500,000 is within auto_approve_limit wallet_to_venue 3,000,000; destination venue_a_deposit is whitelisted; day total 4,500,000 within daily_cap 5,000,000.",
       "deadline": "2026-12-04T23:35:00-05:00",
       "fees_saved": "0",
-      "trigger": "Auto-send to venue_a when the ETH stress trigger fires."
+      "trigger": "Auto-send to venue_a when the stress trigger fires."
     },
     {
       "order": 3,
