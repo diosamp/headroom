@@ -1,0 +1,250 @@
+{
+  "clock": "2026-12-03T15:01:00-05:00",
+  "stress_spec": {
+    "asset": "ETH",
+    "price_from": "2500",
+    "price_to": "2200",
+    "pct_move": "-12",
+    "label": "ETH -12%"
+  },
+  "deadline": "2026-12-05T00:00:00-05:00",
+  "venues": [
+    {
+      "counterparty_id": "fcm",
+      "headroom_now": "6000000.00",
+      "headroom_stressed": "11490000.00",
+      "data_age": "PT18H1M",
+      "nowcast": true,
+      "status": "ok",
+      "note": "Nowcast on last statement; gains are real but cannot leave the FCM before Monday under stress timing."
+    },
+    {
+      "counterparty_id": "venue_a",
+      "headroom_now": "1600000.00",
+      "headroom_stressed": "-4200000.00",
+      "data_age": "PT0S",
+      "nowcast": false,
+      "status": "short",
+      "note": "Stressed headroom is below zero at ETH 2,200."
+    },
+    {
+      "counterparty_id": "wallet_arb",
+      "headroom_now": "2500000.00",
+      "headroom_stressed": "2500000.00",
+      "data_age": "PT0S",
+      "nowcast": false,
+      "status": "ok",
+      "note": "Free USDC on Arbitrum, no buffer."
+    }
+  ],
+  "in_flight": [
+    {
+      "id": "wire_400k",
+      "from_node": "bank",
+      "to_node": "onramp",
+      "amount": "400000",
+      "started_at": "2026-12-03T10:01:00-05:00",
+      "eta": "2026-12-03T13:01:00-05:00",
+      "status": "stuck",
+      "batchable": false,
+      "reason": "No confirmation 2h00m after ETA 13:01 ET; excluded from firm totals."
+    }
+  ],
+  "firm_now": "10100000.00",
+  "firm_stressed": "9790000.00",
+  "shortfalls": {
+    "venue_a": "4200000.00"
+  },
+  "source_options": [
+    {
+      "source_node": "wallet_arb",
+      "amount_available": "2500000.00",
+      "start_at": "2026-12-03T15:01:00-05:00",
+      "arrive_at": "2026-12-03T15:26:00-05:00",
+      "gap": "P1DT8H34M",
+      "verdict": "ok",
+      "legs": [
+        {
+          "from_node": "wallet_arb",
+          "to_node": "venue_a",
+          "start_at": "2026-12-03T15:01:00-05:00",
+          "arrive_at": "2026-12-03T15:26:00-05:00",
+          "fee_usd": "2"
+        }
+      ]
+    },
+    {
+      "source_node": "fcm",
+      "amount_available": "6000000.00",
+      "start_at": "2026-12-03T15:01:00-05:00",
+      "arrive_at": "2026-12-04T17:00:00-05:00",
+      "gap": "PT7H",
+      "verdict": "start_now",
+      "legs": [
+        {
+          "from_node": "fcm",
+          "to_node": "bank",
+          "start_at": "2026-12-03T15:01:00-05:00",
+          "arrive_at": "2026-12-03T18:01:00-05:00",
+          "fee_usd": "0"
+        },
+        {
+          "from_node": "bank",
+          "to_node": "onramp",
+          "start_at": "2026-12-04T09:00:00-05:00",
+          "arrive_at": "2026-12-04T12:00:00-05:00",
+          "fee_usd": "25"
+        },
+        {
+          "from_node": "onramp",
+          "to_node": "wallet_eth",
+          "start_at": "2026-12-04T12:00:00-05:00",
+          "arrive_at": "2026-12-04T16:00:00-05:00",
+          "fee_usd": "0"
+        },
+        {
+          "from_node": "wallet_eth",
+          "to_node": "wallet_arb",
+          "start_at": "2026-12-04T16:00:00-05:00",
+          "arrive_at": "2026-12-04T16:35:00-05:00",
+          "fee_usd": "15"
+        },
+        {
+          "from_node": "wallet_arb",
+          "to_node": "venue_a",
+          "start_at": "2026-12-04T16:35:00-05:00",
+          "arrive_at": "2026-12-04T17:00:00-05:00",
+          "fee_usd": "2"
+        }
+      ]
+    },
+    {
+      "source_node": "fcm",
+      "amount_available": "6000000.00",
+      "start_at": "2026-12-04T15:01:00-05:00",
+      "arrive_at": "2026-12-07T17:00:00-05:00",
+      "gap": "-P2DT17H",
+      "verdict": "too_late",
+      "legs": [
+        {
+          "from_node": "fcm",
+          "to_node": "bank",
+          "start_at": "2026-12-04T15:01:00-05:00",
+          "arrive_at": "2026-12-04T18:01:00-05:00",
+          "fee_usd": "0"
+        },
+        {
+          "from_node": "bank",
+          "to_node": "onramp",
+          "start_at": "2026-12-07T09:00:00-05:00",
+          "arrive_at": "2026-12-07T12:00:00-05:00",
+          "fee_usd": "25"
+        },
+        {
+          "from_node": "onramp",
+          "to_node": "wallet_eth",
+          "start_at": "2026-12-07T12:00:00-05:00",
+          "arrive_at": "2026-12-07T16:00:00-05:00",
+          "fee_usd": "0"
+        },
+        {
+          "from_node": "wallet_eth",
+          "to_node": "wallet_arb",
+          "start_at": "2026-12-07T16:00:00-05:00",
+          "arrive_at": "2026-12-07T16:35:00-05:00",
+          "fee_usd": "15"
+        },
+        {
+          "from_node": "wallet_arb",
+          "to_node": "venue_a",
+          "start_at": "2026-12-07T16:35:00-05:00",
+          "arrive_at": "2026-12-07T17:00:00-05:00",
+          "fee_usd": "2"
+        }
+      ]
+    }
+  ],
+  "cutoffs": [
+    {
+      "node": "fcm",
+      "cutoff_at": "2026-12-03T18:00:00-05:00",
+      "remaining": "PT2H59M"
+    }
+  ],
+  "plan": [
+    {
+      "order": 1,
+      "action": "withdraw",
+      "source": "fcm",
+      "destination": "venue_a",
+      "amount": "2000000.00",
+      "components": [
+        {
+          "kind": "need",
+          "amount": "1700000.00",
+          "transfer_id": null
+        },
+        {
+          "kind": "batched",
+          "amount": "300000",
+          "transfer_id": "rebal_weekly"
+        }
+      ],
+      "requires_approval": true,
+      "policy_reason": "2,000,000 exceeds auto_approve_limit fcm_withdrawal 1,000,000; destination venue_a_deposit is whitelisted; day total 2,000,000 within daily_cap 5,000,000.",
+      "deadline": "2026-12-03T17:00:00-05:00",
+      "fees_saved": "42",
+      "trigger": null
+    },
+    {
+      "order": 2,
+      "action": "standby",
+      "source": "wallet_arb",
+      "destination": "venue_a",
+      "amount": "2500000.00",
+      "components": [
+        {
+          "kind": "need",
+          "amount": "2500000.00",
+          "transfer_id": null
+        }
+      ],
+      "requires_approval": false,
+      "policy_reason": "2,500,000 is within auto_approve_limit wallet_to_venue 3,000,000; destination venue_a_deposit is whitelisted; day total 4,500,000 within daily_cap 5,000,000.",
+      "deadline": "2026-12-04T23:35:00-05:00",
+      "fees_saved": "0",
+      "trigger": "Auto-send to venue_a when the ETH stress trigger fires."
+    },
+    {
+      "order": 3,
+      "action": "escalate",
+      "source": "fcm",
+      "destination": "risk_desk",
+      "amount": "2000000.00",
+      "components": [],
+      "requires_approval": false,
+      "policy_reason": "Escalation is not a money movement; no amount limit applies (auto_approve_limit and daily_cap not consumed).",
+      "deadline": "2026-12-03T17:00:00-05:00",
+      "fees_saved": "0",
+      "trigger": null
+    }
+  ],
+  "policy_checks": [
+    {
+      "step_order": 1,
+      "result": "needs_approval",
+      "reason": "2,000,000 exceeds auto_approve_limit fcm_withdrawal 1,000,000; destination venue_a_deposit is whitelisted; day total 2,000,000 within daily_cap 5,000,000."
+    },
+    {
+      "step_order": 2,
+      "result": "pass",
+      "reason": "2,500,000 is within auto_approve_limit wallet_to_venue 3,000,000; destination venue_a_deposit is whitelisted; day total 4,500,000 within daily_cap 5,000,000."
+    },
+    {
+      "step_order": 3,
+      "result": "pass",
+      "reason": "Escalation is not a money movement; no amount limit applies (auto_approve_limit and daily_cap not consumed)."
+    }
+  ],
+  "generated_by": "engine"
+}
