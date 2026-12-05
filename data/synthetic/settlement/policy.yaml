@@ -1,0 +1,8 @@
+# Settlement policy. Amounts are quoted strings (unquoted numbers would load as floats).
+test_amount: "1.00"
+test_confirm_timeout_hours: 4      # measured from the moment the test is SENT
+details_timeout_hours: 4           # measured from the details request
+approval_timeout_hours: 2          # measured from the approval request
+remainder_auto_approve_limit: "1000000"   # applies to the REMAINDER; strictly above needs approval
+daily_cap: "5000000"               # principal dispatched per calendar date of the send's start
+details_must_match_on_file: true

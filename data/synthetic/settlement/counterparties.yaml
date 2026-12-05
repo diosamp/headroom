@@ -1,0 +1,73 @@
+# 10 synthetic counterparties and how each one behaves (durations in minutes).
+# Only masked refs exist in this repo; full account numbers never do.
+counterparties:
+  - id: northwind_capital
+    name: Northwind Capital
+    kind: broker
+    channel: slack
+    account_on_file: {type: bank_account, masked_ref: "****4417", bank_name: Harbor Trust}
+    route_id: domestic_wire
+    script: {details_reply_after_minutes: 20, test_reply: confirm, test_reply_after_minutes: 10, final_reply_after_minutes: 15}
+  - id: harbor_bank
+    name: Harbor Bank
+    kind: bank
+    channel: portal
+    account_on_file: {type: bank_account, masked_ref: "****2208", bank_name: Harbor Bank}
+    route_id: same_bank_transfer
+    script: {details_reply_after_minutes: 5, test_reply: confirm, test_reply_after_minutes: 5, final_reply_after_minutes: 5}
+  - id: pinecrest_vendor
+    name: Pinecrest Vendor
+    kind: vendor
+    channel: email
+    account_on_file: {type: bank_account, masked_ref: "****9031", bank_name: Lakeshore Bank}
+    route_id: domestic_wire
+    script: {details_reply_after_minutes: 30, test_reply: confirm, test_reply_after_minutes: 10, final_reply_after_minutes: 20}
+  - id: summit_fund
+    name: Summit Fund
+    kind: fund
+    channel: email
+    account_on_file: {type: bank_account, masked_ref: "****5560", bank_name: Summit National}
+    route_id: domestic_wire
+    script: {details_reply_after_minutes: 15, test_reply: confirm, test_reply_after_minutes: 5, final_reply_after_minutes: 10}
+  - id: meridian_securities
+    name: Meridian Securities
+    kind: broker
+    channel: slack
+    account_on_file: {type: bank_account, masked_ref: "****3318", bank_name: Meridian Bank}
+    route_id: domestic_wire
+    script: {details_reply_after_minutes: 10, test_reply: confirm, test_reply_after_minutes: 10, final_reply_after_minutes: 15, approval: approve, approval_after_minutes: 20}
+  - id: atlas_trading
+    name: Atlas Trading
+    kind: broker
+    channel: email
+    account_on_file: {type: bank_account, masked_ref: "****6125", bank_name: Atlas Savings}
+    route_id: domestic_wire
+    script: {details_reply_after_minutes: 25, details_returned: "****6190"}
+  - id: cobalt_vendor
+    name: Cobalt Vendor
+    kind: vendor
+    channel: email
+    account_on_file: {type: bank_account, masked_ref: "****8804", bank_name: Cobalt Credit Union}
+    route_id: domestic_wire
+    script: {details_reply_after_minutes: 15, test_reply: no_reply}
+  - id: delta_partners
+    name: Delta Partners
+    kind: fund
+    channel: portal
+    account_on_file: {type: bank_account, masked_ref: "****1190", bank_name: Delta Bank}
+    route_id: same_bank_transfer
+    script: {details_reply_after_minutes: 10, test_reply: wrong_amount, test_reported_amount: "0.10", test_reply_after_minutes: 10}
+  - id: echo_services
+    name: Echo Services
+    kind: vendor
+    channel: email
+    account_on_file: {type: bank_account, masked_ref: "****2673", bank_name: Echo Federal}
+    route_id: domestic_wire
+    script: {details_reply_after_minutes: 120, test_reply: confirm, test_reply_after_minutes: 10, final_reply_after_minutes: 20}
+  - id: ridgeline_capital
+    name: Ridgeline Capital
+    kind: broker
+    channel: slack
+    account_on_file: {type: bank_account, masked_ref: "****4096", bank_name: Ridgeline Bank}
+    route_id: domestic_wire
+    script: {details_reply_after_minutes: 10, test_reply: confirm, test_reply_after_minutes: 10, approval: reject, approval_after_minutes: 25}

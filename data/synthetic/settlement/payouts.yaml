@@ -1,0 +1,52 @@
+# One payout per counterparty. The simulated clock starts Thu 2026-12-03 15:01 ET.
+payouts:
+  - id: payout_northwind_capital
+    counterparty_id: northwind_capital
+    amount: "250000.00"
+    due_by: "2026-12-04T17:00:00-05:00"
+    reason: Invoice batch 1
+  - id: payout_harbor_bank
+    counterparty_id: harbor_bank
+    amount: "40000.00"
+    due_by: "2026-12-04T17:00:00-05:00"
+    reason: Invoice batch 2
+  - id: payout_pinecrest_vendor
+    counterparty_id: pinecrest_vendor
+    amount: "18500.00"
+    due_by: "2026-12-04T17:00:00-05:00"
+    reason: Invoice batch 3
+  - id: payout_summit_fund
+    counterparty_id: summit_fund
+    amount: "600000.00"
+    due_by: "2026-12-04T17:00:00-05:00"
+    reason: Invoice batch 4
+  - id: payout_meridian_securities
+    counterparty_id: meridian_securities
+    amount: "1250000.00"
+    due_by: "2026-12-04T17:00:00-05:00"
+    reason: Invoice batch 5
+  - id: payout_atlas_trading
+    counterparty_id: atlas_trading
+    amount: "300000.00"
+    due_by: "2026-12-04T17:00:00-05:00"
+    reason: Invoice batch 6
+  - id: payout_cobalt_vendor
+    counterparty_id: cobalt_vendor
+    amount: "75000.00"
+    due_by: "2026-12-04T17:00:00-05:00"
+    reason: Invoice batch 7
+  - id: payout_delta_partners
+    counterparty_id: delta_partners
+    amount: "90000.00"
+    due_by: "2026-12-04T17:00:00-05:00"
+    reason: Invoice batch 8
+  - id: payout_echo_services
+    counterparty_id: echo_services
+    amount: "55000.00"
+    due_by: "2026-12-04T17:00:00-05:00"
+    reason: Invoice batch 9
+  - id: payout_ridgeline_capital
+    counterparty_id: ridgeline_capital
+    amount: "2000000.00"
+    due_by: "2026-12-04T17:00:00-05:00"
+    reason: Invoice batch 10
